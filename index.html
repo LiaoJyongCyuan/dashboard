@@ -28,10 +28,11 @@
     --se-wh: #FFFDF7; --se-cen: #CBD06A; --se-crim: #C2414F;                       /* 油桐：白瓣、黃綠花心、瓣基紅紋 */
     --se-red: #E4502F; --se-red2: #A9301F; --se-cream: #FFF1CC;                    /* 鳳凰花：朱紅瓣、深紅花絲、乳白旗瓣 */
     --se-ylw: #F6CB3E; --se-anth: #B5652E; --se-lan1: #F6A896; --se-lan2: #DE6A78;  /* 欒樹：金黃花瓣、花藥、燈籠果亮面／暗面 */
-    --se-ck1: #D83F7C; --se-ck2: #EE86AC; --se-cal: #9E2F52;                       /* 山櫻花：花瓣、花心、花萼與花蕊 */
+    --se-ck1: #EFA9BF; --se-ck2: #FADDE5; --se-cal: #96365A; --se-ck3: #C9557F;                       /* 山櫻花：花瓣、花心、花萼與花蕊 */
     --se-lf1: #8DBB72; --se-lf2: #5E9A58; --se-br: #6B4A36;
     --se-h-sp: #E3F0D6; --se-h-su: #FCEBCB; --se-h-au: #ECE4F2; --se-h-wi: #DDE8F6;
     --mkt-closed: #EDEDEB;
+    --mkt-up: #F6E8E4; --mkt-down: #E7F0EA;
     --ring-hand: #E25C2E; /* 日照輪、四季輪的寶石指針（同一色，飽和朱橘，繞在圈外） */
     --dot-blue: #A9CDEC;
     --dot-green: #A8D3B8;
@@ -157,10 +158,11 @@
       --se-wh: #EEE8DA; --se-cen: #AEB15A; --se-crim: #B04050;
       --se-red: #CF4A2E; --se-red2: #8F2A1C; --se-cream: #E9D8AE;
       --se-ylw: #DDB33C; --se-anth: #9A5628; --se-lan1: #D68E80; --se-lan2: #B95562;
-      --se-ck1: #BE3A70; --se-ck2: #D27598; --se-cal: #5E1F34;
+      --se-ck1: #D893A9; --se-ck2: #EBC9D2; --se-cal: #5E2338; --se-ck3: #A8486D;
       --se-lf1: #75A061; --se-lf2: #4F8449; --se-br: #2A1D15;
       --se-h-sp: #4A5A3E; --se-h-su: #5E5038; --se-h-au: #4E4560; --se-h-wi: #3E4A60;
       --mkt-closed: rgba(170,170,170,0.2);
+      --mkt-up: rgba(214,110,90,0.22); --mkt-down: rgba(95,170,125,0.2);
       --ring-hand: #F07A45; /* 寶石指針（深色模式） */
       --seg-fill-a: rgba(94,159,232,0.45);
       --seg-fill-b: rgba(94,159,232,0.85);
@@ -477,6 +479,10 @@
   .doy-chip.s-summer { background: rgba(226,132,110,0.18); color: #C2604F; }
   .doy-chip.s-autumn { background: rgba(226,178,96,0.2); color: #A9702B; }
   .doy-chip.s-winter { background: rgba(120,155,215,0.18); color: #5578A9; }
+  @media (prefers-color-scheme: dark) {
+    .doy-chip.s-spring { color: #93C49A; } .doy-chip.s-summer { color: #E39A88; }
+    .doy-chip.s-autumn { color: #DDB074; } .doy-chip.s-winter { color: #9DB8E4; }
+  }
   .doy-chip.term { background: #F7E7CB; color: #A9702B; }
   .doy-chip {
     background: var(--seg-empty);
@@ -520,6 +526,8 @@
   .etf-tris .t-d4, #twChg.t-d4 { color: #305C41; }
   .etf-tris .t-f, #twChg.t-f { color: #B9B4AC; }
   #twChg { font-weight: 600; }
+  #twChg.t-u1, #twChg.t-u2 { color: #A9665B; }
+  #twChg.t-d1, #twChg.t-d2 { color: #55805F; }
   @media (prefers-color-scheme: dark) {
     /* 深色模式以「灰淡→鮮濃」表現深淺：幅度越大色彩越濃越醒目 */
     .etf-tris .t-u1, #twChg.t-u1 { color: #8F6D67; }
@@ -550,8 +558,9 @@
   #wx { cursor: pointer; }
   .moon-ic { font-size: 12px; line-height: 15px; align-self: center; user-select: none; }
   #tw.mkt-closed { background: var(--mkt-closed); }
-  #tw.mkt-open-up { background: #F6E8E4; }
-  #tw.mkt-open-down { background: #E7F0EA; }
+  .wx-chip.stale { background: var(--mkt-closed); opacity: 0.6; } /* 資料過期：沿用收盤灰、整顆變淡 */
+  #tw.mkt-open-up { background: var(--mkt-up); }
+  #tw.mkt-open-down { background: var(--mkt-down); }
   .wx-aqi-dot {
     width: 7px;
     height: 7px;
@@ -875,6 +884,46 @@
     .news-pop .np-a { color: #8FB8E8; }
   }
   @media (max-width: 520px) { .news-src { display: none; } .news-row { margin-top: 4px; } .news-in { padding-top: 4px; } }
+
+  /* 行程欄：寬度夠時加寬，減少標題截斷 */
+  @media (min-width: 1430px) { .agenda { width: 206px; } }
+  @media (min-width: 1500px) { .agenda { width: 236px; } }
+  .ag-tm { min-width: 27px; }
+  /* 新聞列左緣和日期列、今年進度列對齊 */
+  .news-in { margin-left: 0; }
+  /* 新聞摘要卡：放寬、收緊，來源和連結同一列，避免溢出嵌入框 */
+  .news-pop { width: min(620px, calc(100vw - 20px)); line-height: 1.55; padding: 8px 13px; max-height: calc(100vh - 8px); overflow: hidden; }
+  .news-pop:not([hidden]) { display: flex; flex-direction: column; }
+  .news-pop > div:first-child { min-height: 0; overflow-y: auto; }
+  .news-pop .np-ft { flex: none; display: flex; gap: 10px; align-items: baseline; margin-top: 3px; }
+  .news-pop .np-a, .news-pop .np-m { margin-top: 0; }
+
+  /* 行程欄（1020–1119px）：圓環收回時鐘旁的小尺寸，空出來的寬度補回今天／明天的行程；沒有行程欄時維持大圓環 */
+  @media (min-width: 1020px) and (max-width: 1119px) {
+    .wrap:has(.agenda:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto auto auto auto auto; }
+    .wrap:has(.agenda:not([hidden])) .dots { grid-column: 6; }
+    .wrap:has(.agenda:not([hidden])) .agenda { display: flex; width: 122px; }
+    .wrap:has(.agenda:not([hidden])) :is(.line, .bar-row, .news-in) { margin-right: 0; }
+    .wrap:has(.agenda:not([hidden])) .time-group { gap: 8px; }
+    .wrap:has(.agenda:not([hidden])) .time-group .sgring { position: static; width: 26px; height: 26px; margin: -4px 0; }
+  }
+  @media (min-width: 1070px) and (max-width: 1119px) { .wrap:has(.agenda:not([hidden])) .agenda { width: 168px; } }
+  /* 觸控：點一下看詳情（和新聞摘要卡同一張卡片樣式）；手指點擊範圍加大，外觀不變 */
+  .news-pop.tip { width: auto; max-width: min(620px, calc(100vw - 16px)); padding: 0; }
+  .news-pop.tip > div:first-child { padding: 8px 28px 9px 13px; white-space: pre-line; overflow-wrap: anywhere; overscroll-behavior: contain; font-size: 11.5px; line-height: 1.6; }
+  .news-pop.tip .tip-x { position: absolute; top: 5px; right: 9px; font-size: 14px; line-height: 18px; color: var(--text2); }
+  .news-pop.tip .tip-p + .tip-p { margin-top: 6px; }
+  .news-pop.tip .np-t { margin-bottom: 1px; }
+  .news-pop.tip .tip-more { position: absolute; left: 1px; right: 1px; bottom: 0; height: 26px; border-radius: 0 0 9px 9px; pointer-events: none; background: linear-gradient(rgba(255,254,251,0), #FFFEFB 78%); }
+  .news-pop.tip .tip-more::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 6px; height: 6px; margin-left: -3px; border-right: 1.5px solid var(--text2); border-bottom: 1.5px solid var(--text2); transform: rotate(45deg); }
+  @media (prefers-color-scheme: dark) { .news-pop.tip .tip-more { background: linear-gradient(rgba(51,50,46,0), #33322E 78%); } }
+  @media (pointer: coarse) {
+    .wx-chip, .moon-ic, .wd-chip { position: relative; isolation: isolate; }
+    .wx-chip::after, .moon-ic::after, .wd-chip::after { content: ""; position: absolute; inset: -6px -3px; z-index: -1; }
+    .news-row .nd { width: 22px; height: 25px; margin: -4px 0; }
+    .mc-nav .nd { height: 25px; margin: -6px 0; }
+    .news-toggle { padding: 6px 8px; margin: -6px -8px; }
+  }
 </style>
 </head>
 <body>
@@ -1003,7 +1052,11 @@
                 <path style="fill:var(--se-ck1)" d="M20.15 20.2 C21.89 20.69 24.51 20.48 25.71 22.24 C26.64 23.63 26.16 25.11 25.16 25.64 Q24.51 25.65 23.57 24.92 Q23.98 26.04 23.77 26.65 C22.95 27.44 21.4 27.43 20.37 26.12 C19.06 24.44 20.08 22.01 20.15 20.2 Z"></path>
                 <path style="fill:var(--se-ck1)" d="M19.85 20.2 C19.92 22.01 20.94 24.44 19.63 26.12 C18.6 27.43 17.05 27.44 16.23 26.65 Q16.02 26.04 16.43 24.92 Q15.49 25.65 14.84 25.64 C13.84 25.11 13.36 23.63 14.29 22.24 C15.49 20.48 18.11 20.69 19.85 20.2 Z"></path>
                 <path style="fill:var(--se-ck1)" d="M19.76 19.92 C18.06 20.55 16.07 22.26 14.07 21.54 C12.5 20.96 12.02 19.49 12.51 18.47 Q13.03 18.08 14.22 18.12 Q13.24 17.46 13.04 16.84 C13.24 15.72 14.49 14.81 16.1 15.26 C18.15 15.86 18.76 18.42 19.76 19.92 Z"></path>
-                <path class="ln ckv" d="M20 18.4 L20 15.8 M21.52 19.51 L23.99 18.7 M20.94 21.29 L22.47 23.4 M19.06 21.29 L17.53 23.4 M18.48 19.51 L16.01 18.7"></path>
+                <path class="blot" style="fill:var(--se-ck3)" d="M20 19 C18.65 18.2 18.55 16.5 20 15.3 C21.45 16.5 21.35 18.2 20 19 Z"></path>
+                <path class="blot" style="fill:var(--se-ck3)" d="M20 19 C18.65 18.2 18.55 16.5 20 15.3 C21.45 16.5 21.35 18.2 20 19 Z" transform="rotate(72 20 20)"></path>
+                <path class="blot" style="fill:var(--se-ck3)" d="M20 19 C18.65 18.2 18.55 16.5 20 15.3 C21.45 16.5 21.35 18.2 20 19 Z" transform="rotate(144 20 20)"></path>
+                <path class="blot" style="fill:var(--se-ck3)" d="M20 19 C18.65 18.2 18.55 16.5 20 15.3 C21.45 16.5 21.35 18.2 20 19 Z" transform="rotate(216 20 20)"></path>
+                <path class="blot" style="fill:var(--se-ck3)" d="M20 19 C18.65 18.2 18.55 16.5 20 15.3 C21.45 16.5 21.35 18.2 20 19 Z" transform="rotate(288 20 20)"></path>
                 <circle style="fill:var(--se-ck2)" cx="20" cy="20" r="1.75"></circle>
                 <path class="ln stam" d="M20.22 19.33 L21.02 16.86 M20.57 19.59 L22.35 18.3 M20.7 20 L23.3 20 M20.57 20.41 L22.35 21.7 M20.22 20.67 L21.02 23.14 M19.78 20.67 L19.1 22.76 M19.43 20.41 L17.33 21.94 M19.3 20 L17.1 20 M19.43 19.59 L17.33 18.06 M19.78 19.33 L19.1 17.24"></path>
                 <circle class="dot" style="fill:var(--sg-gold)" cx="21.02" cy="16.86" r="0.36"></circle>
@@ -1241,6 +1294,10 @@
   var SUN_LAT = 24.135, SUN_LON = 120.68;
   var sunKey = "", sunRise = 5.5, sunSet = 18.5, sunInfo = null;
   var MOON_NAMES_RING = ["新月", "眉月", "上弦月", "盈凸月", "滿月", "虧凸月", "下弦月", "殘月"];
+  function moonPhaseIdx(e) { // 0 新月、2 上弦、4 滿月、6 下弦只取 ±12°（約前後一天），其餘是眉月／盈凸／虧凸／殘月
+    var q = Math.round(e / 90) % 4, off = Math.abs(((e - Math.round(e / 90) * 90) + 540) % 360 - 180);
+    return off <= 12 ? q * 2 : Math.floor(e / 90) * 2 + 1;
+  }
   function solarDay(d) { // 回傳 { noon: 太陽正午（台灣時間，小時）, dec: 赤緯（度） }
     var yr = d.getFullYear(), rad = Math.PI / 180;
     var doy = Math.round((new Date(yr, d.getMonth(), d.getDate()) - new Date(yr, 0, 1)) / 864e5);
@@ -1350,7 +1407,7 @@
         var dIn = Math.floor((now - bounds[b][0]) / 864e5) + 1;
         var left = Math.ceil((bounds[b][1] - now) / 864e5);
         setText("seasonTitle", "四季輪：" + names[sn] + "季 第 " + dIn + "／" + dTot + " 天（" + Math.round(dIn / dTot * 100) + "%），距" + nextName[sn] + "（" + (bounds[b][1].getMonth() + 1) + "/" + bounds[b][1].getDate() + "）還有 " + left + " 天" +
-          "\n中心花窗：" + { spring: "油桐花（四、五月滿山白花，落花如雪，人稱「五月雪」）", summer: "鳳凰花（夏天火紅，畢業季的花）", autumn: "台灣欒樹的花（台灣特有種，九、十月滿樹金黃小花、瓣基一點紅，旁邊是接著結的粉紅燈籠果）", winter: "山櫻花（台灣原生，一、二月開深桃紅色的花，瓣尖有櫻花招牌的缺刻）" }[sn]);
+          "\n中心花窗：" + { spring: "油桐花（四、五月滿山白花，落花如雪，人稱「五月雪」）", summer: "鳳凰花（夏天火紅，畢業季的花）", autumn: "台灣欒樹的花（台灣特有種，九、十月滿樹金黃小花、瓣基一點紅，旁邊是接著結的粉紅燈籠果）", winter: "山櫻花（台灣原生，一、二月開花，花色從粉紅到緋紅，這裡取淡色；瓣尖有櫻花招牌的缺刻）" }[sn]);
         break;
       }
     }
@@ -1451,8 +1508,14 @@
     for (var s = 0; s < pts.length - 1; s++)
       ph += sunPanesEven(info, pts[s], pts[s + 1], nightTone(moonUp((pts[s] + pts[s + 1]) / 2) && illum > 0.03));
     document.getElementById("sunPanes").innerHTML = ph;
+    // 暮光裡就落下、或曙光裡才升起的月亮（全暗的夜裡看不到，但傍晚／清晨低空有）
+    var tw = null, up = function (x) { return moonAltAt(realTime(x)) > 0.125; };
+    if (!spans.length) {
+      if (info.hr !== null && up(info.hr) && el < 180) { for (var u = info.hr; u < H0 && up(u); u += 1 / 60); tw = ["set", realTime(u)]; }
+      else if (info.hr !== null && up(-info.hr) && el > 180) { for (var w = -info.hr; w > -H0 && up(w); w -= 1 / 60); tw = ["rise", realTime(w)]; }
+    }
     var vis = spans.map(function (sp) { return [realTime(sp[0] > 12 ? sp[0] - 24 : sp[0]), realTime(sp[1] > 12 ? sp[1] - 24 : sp[1]), sp[0] <= nA + 1e-6, sp[1] >= nB - 1e-6]; });
-    return { moon: { elong: el, illum: illum, spans: vis, night: [realTime(nA), realTime(-H0)] } };
+    return { moon: { elong: el, illum: illum, tw: tw, spans: vis, night: [realTime(nA), realTime(-H0)] } };
   }
   // 中心月相（夜間）：亮面依實際月相（右亮＝漸盈、左亮＝漸虧）
   function moonLitPath(elong, r, cx, cy) { // 從地球看到的亮面（北半球：漸盈右亮、漸虧左亮）；預設＝日照輪中心
@@ -1508,9 +1571,10 @@
         "、" + fmtHM(noon + H[2]) + "–" + fmtHM(sunSet) + "｜暮光 " + fmtHM(sunSet) + "–" + fmtHM(noon + H[0]));
     }
     if (sunMoon) {
-      var mm = sunMoon, pct = Math.round(mm.illum * 100), mName = MOON_NAMES_RING[Math.floor(mm.elong / 45 + 0.5) % 8];
+      var mm = sunMoon, pct = Math.round(mm.illum * 100), mName = MOON_NAMES_RING[moonPhaseIdx(mm.elong)];
       var when = tNow >= noon - H0n && tNow < noon + H0n ? "今晚" : "今夜", vt;
-      if (!mm.spans.length) vt = "夜裡月亮不在天上";
+      if (!mm.spans.length) vt = !mm.tw || mm.illum < 0.01 ? "夜裡月亮不在天上"
+        : mm.tw[0] === "set" ? "傍晚在西方低空，" + fmtClock(mm.tw[1]) + " 月落" : fmtClock(mm.tw[1]) + " 月出，清晨在東方低空";
       else if (mm.spans.length === 1 && mm.spans[0][2] && mm.spans[0][3]) vt = "整夜都看得到月亮";
       else vt = mm.spans.map(function (sp) {
         return (sp[2] ? "入夜" : fmtClock(sp[0]) + " 月出") + "～" + (sp[3] ? "天亮" : fmtClock(sp[1]) + " 月落");
@@ -1657,10 +1721,10 @@
     var Ms = (357.529 + 0.98560028 * t) * rad;
     var dist = (1.00014 - 0.01671 * Math.cos(Ms) - 0.00014 * Math.cos(2 * Ms)) * 1.496;
     var dIn = Math.floor((now - y0) / 864e5) + 1, pct = Math.round((1 - Math.cos(el * rad)) / 2 * 100);
-    var mName = MOON_NAMES_RING[Math.floor(el / 45 + 0.5) % 8], mAge = (now - lastNewMoon(now)) / 864e5; // 月相名稱表在這裡就有（moonInfo 用的表宣告在後面）
+    var mName = MOON_NAMES_RING[moonPhaseIdx(el)], mAge = (now - lastNewMoon(now)) / 864e5; // 月相名稱表在這裡就有（moonInfo 用的表宣告在後面）
     var where = el < 20 || el > 340 ? "月亮在地球和太陽之間" : Math.abs(el - 180) < 20 ? "月亮在地球背對太陽的一側"
       : el < 180 ? "從地球看，月亮在太陽東邊 " + Math.round(el) + "°（傍晚看得到）" : "從地球看，月亮在太陽西邊 " + Math.round(360 - el) + "°（清晨看得到）";
-    var nNew = nextElong(0, now), nFull = nextElong(180, now);
+    var nNew = lastNewMoon(new Date(lastNewMoon(now).getTime() + 31 * 864e5)), nFull = nextElong(180, now);
     function md(d) { return d ? (d.getMonth() + 1) + "/" + d.getDate() : "—"; }
     setText("orreryTitle", "天象儀（示意，不按比例）：太陽在上、地球在下，從北極上方往下看，月亮逆時針繞地球一個月一圈\n" +
       "外圈：五大行星在天上離太陽多遠（太陽在上方；左＝太陽東邊、黃昏看得到，右＝西邊、黎明看得到，下＝整夜可見，淡色＝太靠近太陽看不到）\n" +
@@ -1840,8 +1904,8 @@
     var elong = elongAt(t);
     // 月齡＝距上次朔（新月）的實際天數（Meeus 朔望公式，與農曆共用同一個朔）
     var age = (d.getTime() - lastNewMoon(d).getTime()) / 864e5;
-    var idx = Math.floor(elong / 45 + 0.5) % 8;
-    return { emoji: MOON_EMOJI[idx], name: MOON_NAMES[idx], age: age };
+    var idx = moonPhaseIdx(elong); // 名稱用嚴格分界；圖示仍取最接近的樣子（亮面 96% 時不該畫成大片陰影）
+    return { emoji: MOON_EMOJI[Math.floor(elong / 45 + 0.5) % 8], name: MOON_NAMES[idx], age: age };
   }
   var LUNAR_DAYS = ["", "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
     "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
@@ -1960,7 +2024,7 @@
     return (isWorkday(d) && h >= 8 && h < 17) ? "xitun" : "dali"; // 國定假日與補假視同週末
   }
   var wxLocKey = wxDefaultLoc();
-  var wxManualLoc = false;
+  var wxManualLoc = false, wxDefKey = wxLocKey, wxUpdT = null;
   // 環境部開放平臺 API 金鑰（https://data.moenv.gov.tw 免費註冊後填入引號中）；
   // 留空時改用 Open-Meteo 衛星模型估計值
   // 金鑰已改存於 Cloudflare Worker（機密 MOENV_KEY），由專線自動附加；此處留空即可
@@ -2207,7 +2271,12 @@
       chip.title = label;
       chip.setAttribute("aria-label", label);
       chip.hidden = false;
-    }).catch(function () { /* 連線失敗時保持隱藏，不影響儀表板 */ });
+      wxUpdT = upd; chip.classList.remove("stale");
+    }).catch(function () {
+      var c1 = document.getElementById("wx");
+      if (!wxUpdT) { setText("wxLoc", WX_LOCS[wxLocKey].name); setText("wxIcon", ""); c1.title = "天氣暫時無法取得\n點一下：重試"; c1.hidden = false; }
+      else if (Date.now() - wxUpdT > 45 * 60000) { c1.classList.add("stale"); c1.title = c1.title.replace(/（目前無法更新）$/, "") + "（目前無法更新）"; }
+    });
   }
   // 點一下天氣膠囊切換大里／西屯（手動選擇後，本次開啟期間不再自動改回預設）
   // 點地點名稱→切換大里／西屯；點其餘天氣資訊→重新整理目前地點（5 秒防連點）
@@ -2241,18 +2310,23 @@
     var d = new Date();
     return !!twDataDate && isTradingDay(d) && nowMin() >= 545 && twDataDate !== ymdLocal(d);
   }
+  function twNoQuoteToday() { // 交易日已開盤，但報價還停在舊日期
+    var d = new Date();
+    return !!twDataDate && isTradingDay(d) && nowMin() >= 540 && twDataDate !== ymdLocal(d);
+  }
   function twMarketOpen() {
     var m = nowMin();
-    return isTradingDay(new Date()) && m >= 540 && m <= 810 && !twDataLagging(); // 09:00–13:30
+    return isTradingDay(new Date()) && m >= 540 && m <= 810 && !twNoQuoteToday(); // 09:00–13:30
   }
   function isStaleClose() {
     // 休市日（週末、國定假日、補假），或休市後第一個交易日開盤前：標籤上是舊收盤資料
     var n0 = new Date(), y0 = new Date(n0.getFullYear(), n0.getMonth(), n0.getDate() - 1);
-    return !isTradingDay(n0) || (nowMin() < 540 && !isTradingDay(y0)) || twDataLagging();
+    return !isTradingDay(n0) || (nowMin() < 540 && !isTradingDay(y0)) || twNoQuoteToday();
   }
   function twSessionText() {
     var n0 = new Date(), m = nowMin();
-    if (!isTradingDay(n0) || twDataLagging()) {
+    if (isTradingDay(n0) && twNoQuoteToday()) return twDataLagging() ? "今日尚無報價（可能臨時休市或來源中斷）" : "等待開盤報價";
+    if (!isTradingDay(n0)) {
       var hn = TW_HOLIDAYS[ymdLocal(n0)];
       return "休市" + (hn ? "（" + hn + "）" : "");
     }
@@ -2274,7 +2348,9 @@
     chip.title = twTitleBase + (twEtfNote ? "\n" + twEtfNote : "") + (globalNote ? "\n\n" + globalNote : "") + tail;
     chip.setAttribute("aria-label", twTitleBase);
   }
-  function renderStock(val, chg, pct, note, dataDate) {
+  var twLast = null;
+  function renderStock(val, chg, pct, note, dataDate, keep) {
+    twLast = [val, chg, pct, note, dataDate];
     twDataDate = dataDate || "";
     setText("twVal", fmtK(val));
     var el = document.getElementById("twChg");
@@ -2288,7 +2364,7 @@
       el.hidden = false;
       var arrow = chg > 0 ? "\u25B2" : chg < 0 ? "\u25BC" : "\u2013";
       // 點數與百分比分開包，手機版只留百分比（.tw-pts 隱藏）
-      el.innerHTML = '<span class="tw-pts">' + arrow + fmtK(Math.abs(chg)) + " </span>" + '<span class="tw-pct">' + (chg > 0 ? "+" : chg < 0 ? "-" : "") + Math.abs(pct).toFixed(2) + "%</span>";
+      el.innerHTML = '<span class="tw-pts">' + arrow + Math.round(Math.abs(chg)).toLocaleString("en-US") + " </span>" + '<span class="tw-pct">' + (chg > 0 ? "+" : chg < 0 ? "-" : "") + Math.abs(pct).toFixed(2) + "%</span>";
       // 指數漲跌文字同樣套用階層色（幅度越大顏色越深）
       el.className = "wx-item " + (triClass(pct, "TWII") || (chg > 0 ? "wx-up" : chg < 0 ? "wx-down" : "wx-flat"));
     }
@@ -2301,11 +2377,14 @@
     } else {
       chip.classList.add("mkt-closed");
     }
-    twUpdT = new Date();
-    twTitleBase = "台股加權指數 " + fmtIdx(val) + "，漲跌 " + (chg >= 0 ? "+" : "") + chg.toFixed(2) + "（" + (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%）" + "｜" + twSessionText() + (twDataDate ? "｜資料日 " + twDataDate.slice(5).replace("-", "/") : "") + (note ? "｜" + note : "");
+    if (!keep) twUpdT = new Date();
+    var twOld = (new Date() - twUpdT) / 60000 > 25 && nowMin() >= 540 && twUpdT.getHours() * 60 + twUpdT.getMinutes() < 815;
+    chip.classList.toggle("stale", twOld);
+    twTitleBase = "台股加權指數 " + fmtIdx(val) + "，漲跌 " + (chg >= 0 ? "+" : "") + chg.toFixed(2) + "（" + (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%）" + "｜" + (twOld ? "報價停在 " + fmtClock(twUpdT) + "，目前無法更新" : twSessionText()) + (twDataDate ? "｜資料日 " + twDataDate.slice(5).replace("-", "/") : "") + (note ? "｜" + note : "");
     applyTwTitle();
     chip.hidden = false;
   }
+  setInterval(function () { if (twLast) { renderStock.apply(null, twLast.concat(true)); renderEtfTris(); } }, 60 * 1000);
   function loadStock() {
     // 首選：富果即時行情（金鑰由 Worker 專線自動附加；未設金鑰或失敗時自動退回證交所）
     fetchJson("https://api.fugle.tw/marketdata/v1.0/stock/intraday/quote/IX0001")
@@ -2344,7 +2423,12 @@
             var rd = String(row["日期"] || ""); // 民國年 YYYMMDD
             renderStock(val, chg, pct, "當日收盤資料", /^\d{7}$/.test(rd) ? (parseInt(rd.slice(0, 3), 10) + 1911) + "-" + rd.slice(3, 5) + "-" + rd.slice(5) : "");
           })
-          .catch(function () { /* 保持隱藏 */ });
+          .catch(function () { // 從未載入成功：留灰底佔位，不讓整顆消失
+            var c0 = document.getElementById("tw");
+            if (twLast) return;
+            c0.classList.add("mkt-closed"); document.getElementById("twChg").hidden = true;
+            c0.title = "台股行情暫時無法取得\n點一下：重試"; c0.hidden = false;
+          });
       });
   }
   // 櫃買指數（上櫃大盤）：富果即時為主，失敗退證交所 MIS 延遲報價；餵給標籤第 2 個小三角
@@ -2417,7 +2501,7 @@
     return s;
   }
   function applyTwQuotes(parts) {
-    if (parts) twParts = parts;
+    if (parts) twParts = parts.map(function (p, i) { return p || twParts[i] || null; });
     var byCode = {};
     for (var i = 0; i < twParts.length; i++) if (twParts[i]) byCode[TW_QUOTES[i][0]] = twParts[i];
     if (otcPart) byCode["OTC"] = otcPart;
@@ -2530,7 +2614,7 @@
         if (mul) shown = "\u2248" + shown;
         return { g: group, t: label + " " + shown + (note ? "（" + note(v) + "）" : "") + fmtChg(last, prev, false) };
       })
-      .catch(function () { return null; });
+      .catch(function () { return { g: group, t: label + " —", miss: 1 }; });
   }
   // ---- 亞股大盤（日經 225、KOSPI）：每 10 分鐘與台股同步更新 ----
   // 首選 Naver 即時指數（KOSPI 即時、日經延遲約 15 分）：需在 Worker 白名單加入 polling.finance.naver.com；
@@ -2540,6 +2624,7 @@
     { name: "KOSPI", naver: "domestic/index/KOSPI", etf: "009829", etfName: "韓股(009829)" }
   ];
   var asiaParts = [];
+  function a0(old, i) { return old[i] && old[i].slice(-1) !== "—" ? old[i].replace(/，盤中[^）]*）$/, "，先前）") : ASIA_IDX[i].name + " —"; }
   function workerJson(u) {
     if (!WORKER_URL) return Promise.reject(new Error("no worker"));
     return fetch(WORKER_URL + "/?url=" + encodeURIComponent(u)).then(function (r) {
@@ -2575,7 +2660,7 @@
         .catch(function () { return null; });
     });
     Promise.all(jobs).then(function (arr) {
-      asiaParts = arr.filter(Boolean);
+      asiaParts = arr.map(function (x, i) { return x || a0(asiaParts, i); });
       buildGlobalNote();
     });
   }
@@ -2616,7 +2701,7 @@
       try {
         var c = JSON.parse(localStorage.getItem("glob4") || "null");
         if (c && c.by && Date.now() - c.t < 25 * 60 * 1000) {
-          globalBy = c.by; globalUpdT = new Date(c.t); buildGlobalNote(); return;
+          globalBy = c.by; globalUpdT = new Date(c.at || c.t); buildGlobalNote(); return;
         }
       } catch (e) {}
     }
@@ -2640,7 +2725,7 @@
       usJob("^VIX", "VIX", "risk", null, null, vixNote)
     ];
     // 台指近全：FinMind 期貨日線（近月契約，優先夜盤 after_market，附漲跌%；同步餵給標籤小三角）
-    jobs.push(fetchFinmind("dataset=TaiwanFuturesDaily&data_id=TX" + fmRange(6))
+    jobs.push(fetchFinmind("dataset=TaiwanFuturesDaily&data_id=TX" + fmRange(16))
       .then(function (rows) {
         var best = null;
         for (var i = 0; i < rows.length; i++) {
@@ -2655,8 +2740,8 @@
           if (String(r.date) < String(best.date)) continue;
           if (cd < String(best.contract_date)) { best = r; continue; }
           if (cd > String(best.contract_date)) continue;
-          // 同日同近月：夜盤（after_market）比日盤晚，優先採用
-          if (String(r.trading_session) === "after_market" && String(best.trading_session) !== "after_market") best = r;
+          // 同日同近月：夜盤（after_market）歸屬次一交易日，比同日期的日盤（position）早收，有日盤就用日盤
+          if (String(r.trading_session) === "position" && String(best.trading_session) !== "position") best = r;
         }
         if (!best) return null;
         var pc = parseFloat(best.spread_per);
@@ -2665,7 +2750,7 @@
         var chg = isFinite(pc) ? "（" + (pc >= 0 ? "+" : "") + pc.toFixed(2) + "%，" + (String(best.trading_session) === "after_market" ? "夜盤" : "日盤") + "）" : "";
         return { g: "txf", t: "近全 " + fmtNum(parseFloat(best.close)) + chg };
       })
-      .catch(function () { return null; }));
+      .catch(function () { return { g: "txf", t: "近全 —", miss: 1 }; }));
     // 台指期外資籌碼：FinMind 期貨三大法人（多空未平倉口數 → 淨空單，附前一交易日增減）
     jobs.push(fetchFinmind("dataset=TaiwanFuturesInstitutionalInvestors&data_id=TX" + fmRange(12))
       .then(function (rows) {
@@ -2688,9 +2773,9 @@
         }
         return { g: "txf", t: txt };
       })
-      .catch(function () { return null; }));
+      .catch(function () { return { g: "txf", t: "外資 —", miss: 1 }; }));
     // 台股成交金額：FinMind 加權指數日線 Trading_money（元 → 億，附前日增減%）
-    jobs.push(fetchFinmind("dataset=TaiwanStockPrice&data_id=TAIEX" + fmRange(8))
+    jobs.push(fetchFinmind("dataset=TaiwanStockPrice&data_id=TAIEX" + fmRange(16))
       .then(function (rows) {
         var vals = [];
         for (var i = 0; i < rows.length; i++) {
@@ -2702,9 +2787,9 @@
         var prev = vals.length > 1 ? vals[vals.length - 2] / 1e8 : NaN;
         return { g: "mgn", t: "成交 " + fmtNum(Math.round(last)) + " 億" + fmtChg(last, prev, false) };
       })
-      .catch(function () { return null; }));
+      .catch(function () { return { g: "mgn", t: "成交 —", miss: 1 }; }));
     // 融資融券總餘額：FinMind 台股整體資券（融資原始單位＝元、融券＝張；換算億元／萬張，增減以%表示）
-    jobs.push(fetchFinmind("dataset=TaiwanStockTotalMarginPurchaseShortSale" + fmRange(8))
+    jobs.push(fetchFinmind("dataset=TaiwanStockTotalMarginPurchaseShortSale" + fmRange(16))
       .then(function (rows) {
         var latest = {};
         for (var i = 0; i < rows.length; i++) {
@@ -2724,7 +2809,7 @@
         if (!seg.length) return null;
         return { g: "mgn", t: seg.join("｜") };
       })
-      .catch(function () { return null; }));
+      .catch(function () { return { g: "mgn", t: "資券 —", miss: 1 }; }));
     // 金價：FinMind 每五分鐘報價，彙整為每日最後一筆再比較
     jobs.push(fetchFinmind("dataset=GoldPrice" + fmRange(5))
       .then(function (rows) {
@@ -2740,7 +2825,7 @@
         var prev = dates.length > 1 ? byDate[dates[dates.length - 2]] : NaN;
         return { g: "cmd", t: "金價 " + fmtNum(last) + fmtChg(last, prev, false) };
       })
-      .catch(function () { return null; }));
+      .catch(function () { return { g: "cmd", t: "金價 —", miss: 1 }; }));
     // 美國公債殖利率：2Y（利率預期最敏感）→ 10Y（定價之錨）→ 20Y（長端）
     [["2-Year", "美債2Y"], ["10-Year", "美債10Y"], ["20-Year", "美債20Y"]].forEach(function (bp) {
       jobs.push(fetchFinmind("dataset=GovernmentBondsYield&data_id=" + encodeURIComponent("United States " + bp[0]) + fmRange(12))
@@ -2750,7 +2835,7 @@
           if (!isFinite(last)) return null;
           return { g: "fx", t: bp[1] + " " + last.toFixed(2) + "%" + fmtChg(last, prev, true) };
         })
-        .catch(function () { return null; }));
+        .catch(function () { return { g: "fx", t: bp[1] + " —", miss: 1 }; }));
     });
     // 美元兌台幣（台銀掛牌即期中價；匯率上升＝台幣貶、下降＝台幣升，直接標註升貶方向）
     jobs.push(fetchFinmind("dataset=TaiwanExchangeRate&data_id=USD" + fmRange(12))
@@ -2767,7 +2852,7 @@
         var dir = isFinite(pc2) ? "（台幣" + (pc2 > 0 ? "貶" : pc2 < 0 ? "升" : "持平") + (pc2 ? " " + Math.abs(pc2).toFixed(2) + "%" : "") + "）" : "";
         return { g: "fx", t: "美元兌台幣 " + last.toFixed(2) + dir, n: { usd: last } };
       })
-      .catch(function () { return null; }));
+      .catch(function () { return { g: "fx", t: "美元兌台幣 —", miss: 1 }; }));
     // CNN 恐懼與貪婪指數（走 Worker 專線；非官方端點，抓不到時自動略過）
     jobs.push(fetchJson("https://production.dataviz.cnn.io/index/fearandgreed/graphdata")
       .then(function (j) {
@@ -2777,10 +2862,10 @@
         var sc = Math.round(fg.score);
         var r = sc >= 75 ? "極度貪婪" : sc >= 56 ? "貪婪" : sc >= 45 ? "中性" : sc >= 25 ? "恐慌" : "極度恐慌";
         var pv = parseFloat(fg.previous_close);
-        var chg = isFinite(pv) ? fmtChg(fg.score, pv, false) : "";
+        var chg = isFinite(pv) ? "（" + (fg.score >= pv ? "+" : "") + (fg.score - pv).toFixed(1) + " 分）" : "";
         return { g: "risk", t: "CNN 恐懼貪婪 " + sc + "（" + r + "）" + chg };
       })
-      .catch(function () { return null; }));
+      .catch(function () { return { g: "risk", t: "CNN 恐懼貪婪 —", miss: 1 }; }));
     Promise.all(jobs).then(function (arr) {
       var by = { txf: [], mgn: [], us: [], cmd: [], fx: [], risk: [], num: {} }, got = 0;
       for (var i = 0; i < arr.length; i++) {
@@ -2788,13 +2873,13 @@
         if (!it) continue;
         if (it.n) for (var nk in it.n) if (isFinite(it.n[nk])) by.num[nk] = it.n[nk];
         if (it.g === "num") { got++; continue; }
-        if (by[it.g]) { by[it.g].push(it.t); got++; }
+        if (by[it.g]) { by[it.g].push(it.t); if (!it.miss) got++; }
       }
       if (!got) return;
       globalBy = by;
       globalUpdT = new Date();
       // 至少一半項目成功才寫入快取，避免把一次失敗的結果卡住 25 分鐘
-      if (got >= arr.length / 2) { try { localStorage.setItem("glob4", JSON.stringify({ t: Date.now(), by: by })); } catch (e) {} }
+      if (got >= arr.length / 2) { try { localStorage.setItem("glob4", JSON.stringify({ t: Date.now() - (got < arr.length ? 15 * 60 * 1000 : 0), at: Date.now(), by: by })); } catch (e) {} }
       buildGlobalNote();
     });
   }
@@ -2824,7 +2909,7 @@
   var calView = null, calFollow = true;           // calFollow：目前是否停在「本月」
   var calEv = {}, calEvState = "off", calEvKey = "", calEvFailed = [], calEvMulti = false;
   var calHome = null, calHomeState = "off";       // 本月資料（給今天／明天欄用）
-  var calInflight = {};
+  var calInflight = {}, calStaleT = null;
   var calLunarMemo = {}, calAwayT = null, calRefLast = 0, calInited = false;
 
   function gcalUrl(view, d) {
@@ -3030,6 +3115,7 @@
       t += back.length;
     }
     var tCnt = !tList.length ? "沒有行程" : !live.length ? "今天的行程都結束了" : ended.length ? "還有 " + live.length + " 項" : tList.length + " 項";
+    if (calStaleT) tCnt = (ymdLocal(calStaleT) === tK ? "" : (calStaleT.getMonth() + 1) + "/" + calStaleT.getDate() + " ") + fmtClock(calStaleT) + " 的資料";
     frag.appendChild(head("今天", "td", tCnt, false));
     agLayout(tItems, t).forEach(function (r) { frag.appendChild(agRow(r, multi, nowMin, true)); });
     frag.appendChild(head("明天", "tm", mList.length ? mList.length + " 項" : "沒有行程", true));
@@ -3079,11 +3165,15 @@
         var keys = Object.keys(st2).sort(function (a, b) { return st2[b].t - st2[a].t; });
         for (var i = 4; i < keys.length; i++) delete st2[keys[i]]; // 只留最近 4 個月份
         try { localStorage.setItem("calev1", JSON.stringify(st2)); } catch (e) {}
+        if (key === calHomeKey()) calStaleT = null;
         applyCalEvents(key, j.events, j.failed);
       })
       .catch(function () {
         delete calInflight[key];
-        if (store[key]) return; // 有舊資料就繼續顯示舊的
+        if (store[key]) { // 有舊資料就繼續顯示，超過 30 分鐘註明時間
+          if (key === calHomeKey() && Date.now() - store[key].t > 30 * 60 * 1000) { calStaleT = new Date(store[key].t); renderAgenda(); }
+          return;
+        }
         if (key === calEvKey && calEvState !== "ok") { calEvState = "err"; renderCal(); }
         if (key === calHomeKey() && !calHome) { calHomeState = "err"; renderAgenda(); }
       });
@@ -3152,9 +3242,14 @@
   loadTwQuotes(); loadOtcIdx(); loadAsia();
   loadGlobal(false);
   setInterval(function () {
-    if (!wxManualLoc) wxLocKey = wxDefaultLoc(); // 未手動切換時，依上班時段自動回到預設地點
     loadWeather();
   }, 30 * 60 * 1000);
+  setInterval(function () { // 到了上下班時點（預設地點改變）就切過去；手動選過地點則不動
+    var dk = wxDefaultLoc();
+    if (dk === wxDefKey) return;
+    wxDefKey = dk;
+    if (!wxManualLoc && wxLocKey !== dk) { wxLocKey = dk; loadWeather(); }
+  }, 60 * 1000);
   setInterval(function () { loadStock(); loadTwQuotes(); loadOtcIdx(); loadAsia(); }, 10 * 60 * 1000);
   // 點一下台股膠囊立即更新（台股＋全球行情；5 秒內重複點擊不重抓）
   (function () {
@@ -3167,6 +3262,73 @@
     });
   })();
   setInterval(function () { loadGlobal(false); }, 30 * 60 * 1000);
+  // ---- 觸控：手機、平板沒有滑鼠懸浮，點一下就把懸浮文字開成卡片 ----
+  // 再點一次、點卡片或點別處關閉；切到別的視窗、或 60 秒沒動作也會收起，不會一直蓋住儀表板
+  var touchTap = false, tapCur = null, tapT = null; // touchTap：最近一次操作是不是手指（滑鼠維持原本的懸浮行為）
+  function tapClose() { if (tapT) clearTimeout(tapT); tapT = null; var c = tapCur; tapCur = null; if (c) c.shut(); }
+  function tapOpened(trigger, card, shut) {
+    if (tapCur && tapCur.card !== card) tapClose();
+    tapCur = { trigger: trigger, card: card, shut: shut };
+    if (tapT) clearTimeout(tapT);
+    tapT = setTimeout(tapClose, 60000);
+  }
+  (function () {
+    document.addEventListener("pointerdown", function (e) { touchTap = e.pointerType !== "mouse"; }, true);
+    document.addEventListener("pointerup", function (e) {
+      if (touchTap && tapCur && !tapCur.card.contains(e.target) && !tapCur.trigger.contains(e.target)) tapClose();
+    }, true);
+    window.addEventListener("blur", tapClose);
+    var vw0 = window.innerWidth; window.addEventListener("resize", function () { if (window.innerWidth !== vw0) { vw0 = window.innerWidth; tapClose(); } }); // 只看寬度：手機網址列收合只改高度，不關
+    var card = document.createElement("div"), body = document.createElement("div"), x = document.createElement("span"), more = document.createElement("span"), mo = null;
+    card.className = "news-pop tip"; card.hidden = true;
+    x.className = "tip-x"; x.textContent = "×"; x.setAttribute("aria-hidden", "true");
+    more.className = "tip-more";
+    card.appendChild(body); card.appendChild(x); card.appendChild(more); document.body.appendChild(card);
+    function shut() { card.hidden = true; if (mo) { mo.disconnect(); mo = null; } }
+    function tipOf(el) { var t = el.querySelector("title"); return el.title || (t ? t.textContent : ""); }
+    function dayTip() { // 日期、週幾：節日＋今天明天的行程（手機版沒有月曆和行程欄，從這裡看）
+      return [document.getElementById("wdchip").title, document.getElementById("agenda").title].filter(Boolean).join("\n\n");
+    }
+    function fill(text) {
+      body.textContent = "";
+      text.split(/\n{2,}/).forEach(function (sec, i) { // 空行＝分段，用小間距代替整行空白；標題列（第一行、今天／明天）加粗
+        var p = document.createElement("div"), ls = sec.split("\n");
+        p.className = "tip-p";
+        if (i === 0 || /^(今天|明天)（/.test(ls[0])) { var b = document.createElement("span"); b.className = "np-t"; b.textContent = ls.shift(); p.appendChild(b); }
+        p.appendChild(document.createTextNode(ls.join("\n")));
+        body.appendChild(p);
+      });
+    }
+    function moreHint() { more.style.display = body.scrollHeight - body.scrollTop - body.clientHeight > 4 ? "block" : "none"; } // 下面還有內容：底部淡出＋小箭頭
+    body.addEventListener("scroll", moreHint, { passive: true });
+    function place(el) { // 上方或下方放得下就貼著點的位置；都放不下就用整個嵌入框的高度，內容可捲動
+      var r = el.getBoundingClientRect(), H = window.innerHeight, W = window.innerWidth;
+      card.style.left = "8px"; card.style.top = "0"; card.style.bottom = "auto"; card.style.maxHeight = "none";
+      var h = card.offsetHeight, below = H - r.bottom - 10, above = r.top - 10;
+      card.style.maxHeight = (H - 8) + "px";
+      card.style.top = (h <= below ? r.bottom + 6 : h <= above ? r.top - 6 - h : Math.max(4, H - 4 - Math.min(h, H - 8))) + "px";
+      card.style.left = Math.max(8, Math.min(r.left, W - card.offsetWidth - 8)) + "px";
+      moreHint();
+    }
+    function bind(id, get) {
+      var el = document.getElementById(id);
+      el.addEventListener("click", function (ev) {
+        if (!touchTap) return;
+        if (id === "wx" && ev.target.closest("#wxLoc")) { tapClose(); return; } // 點地點名稱＝切換地點，不開卡片
+        if (tapCur && tapCur.trigger === el) { tapClose(); return; }
+        var text = get(el);
+        if (!text) return;
+        tapOpened(el, card, shut);
+        fill(text); card.hidden = false; body.scrollTop = 0; place(el);
+        if (mo) mo.disconnect();
+        mo = new MutationObserver(function () { var t = get(el); if (t && t !== text) { text = t; fill(t); place(el); } }); // 點一下同時會重抓資料，抓到就更新卡片
+        mo.observe(el, { attributes: true, attributeFilter: ["title"], subtree: true, childList: true });
+      });
+    }
+    ["moon", "wx", "tw", "sunring", "seasonring", "orrery", "lunar", "agenda"].forEach(function (id) { bind(id, tipOf); });
+    bind("date", dayTip); bind("wdchip", dayTip);
+    card.addEventListener("click", tapClose);
+  })();
   // ---- 新聞輪替列（中央社／BBC 中文／自由時報 官方 RSS）：即時、免金鑰；只留 36 小時內頭條，依 國際 > 財經 > 產業 優先排序 ----
   var NEWS_FEEDS = [
     ["國際", "https://feeds.feedburner.com/rsscna/intworld", "中央社"],
@@ -3285,6 +3447,17 @@
     }
     return out;
   }
+  // 標題近似去重：英文詞／數字算一個單位、中文取雙字詞；重疊達較短標題一半＝同一則（轉載只差標點的也會命中）
+  function newsGrams(t) {
+    var g = {}, zh = t.replace(/[^一-鿿]/g, "");
+    (t.toLowerCase().match(/[a-z0-9]+/g) || []).forEach(function (w) { g[w] = 1; });
+    for (var i = 0; i < zh.length - 1; i++) g[zh.substr(i, 2)] = 1;
+    return Object.keys(g);
+  }
+  function newsSame(a, b) {
+    var x = newsGrams(a), y = newsGrams(b), n = x.filter(function (k) { return y.indexOf(k) >= 0; }).length;
+    return n >= 5 && n / Math.min(x.length, y.length) >= 0.5;
+  }
   function loadNews() {
     try {
       var c = JSON.parse(localStorage.getItem("news24i") || "null");
@@ -3306,7 +3479,7 @@
         var n = 0, perSrc = {};
         for (var i = 0; i < pool.length && n < NEWS_ORDER[g][1]; i++) {
           var a2 = pool[i];
-          if (!a2.title || seen[a2.title]) continue;
+          if (!a2.title || seen[a2.title] || out.some(function (o) { return newsSame(o.title, a2.title); })) continue;
           if ((perSrc[a2.src] || 0) >= 3) continue;
           perSrc[a2.src] = (perSrc[a2.src] || 0) + 1;
           seen[a2.title] = 1; out.push(a2); n++;
@@ -3330,25 +3503,34 @@
     function popPlace() {
       // 固定錮定：嵌入框下緣緊貼新聞列，下方無空間可彈，改貼齊新聞列上方且不跟滑鼠移動
       var r = row.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
-      pop.style.maxHeight = Math.max(80, Math.min(r.top - 10, vh - 16)) + "px"; // 嚴格限在嵌入框內
+      pop.style.maxHeight = Math.max(56, Math.min(r.top - 6, vh - 16)) + "px"; // 嚴格限在嵌入框內
       pop.style.bottom = (vh - r.top + 2) + "px"; // 下緣貼近標題與鼠標
       pop.style.top = "auto";
       var a0 = document.getElementById("newsA").getBoundingClientRect();
       pop.style.left = Math.min(Math.max(8, a0.left - 10), Math.max(8, vw - pop.offsetWidth - 8)) + "px";
     }
     var linkEl = document.getElementById("newsA");
-    linkEl.addEventListener("mouseenter", function () {   // 回應區只限標題文字，不再整條橫幅觸發
+    function popOpen() {
       var it = newsItems[newsIdx];
-      if (!it || !it.d || it.d.length < 40) return;         // 摘要太短沒內容可讀，不彈卡
+      if (!it || !it.d || it.d.length < 40) return false;   // 摘要太短沒內容可讀，不彈卡
       popCancel();
       var ago = newsAgo(it.at);
-      pop.innerHTML = escHtml(it.d) + '<a class="np-a" href="' + escHtml(it.url) + '" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a><span class="np-m">' + escHtml(it.src) + (ago ? "・" + ago : "") + '</span>';
+      pop.innerHTML = '<div>' + escHtml(it.d) + '</div><div class="np-ft"><a class="np-a" href="' + escHtml(it.url) + '" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a><span class="np-m">' + escHtml(it.src) + (ago ? "・" + ago : "") + '</span></div>';
       pop.hidden = false;
       popPlace();
+      return true;
+    }
+    linkEl.addEventListener("mouseenter", function () { if (!touchTap) popOpen(); }); // 回應區只限標題文字，不再整條橫幅觸發
+    linkEl.addEventListener("mouseleave", function () { if (!touchTap) popHide(); });
+    pop.addEventListener("mouseenter", function () { if (!touchTap) { popCancel(); newsHover = true; } }); // 滑進卡片繼續閱讀，輪替暫停
+    pop.addEventListener("mouseleave", function () { if (!touchTap) popHide(); });
+    // 觸控：第一下只開摘要卡，要看原文再點卡片裡的「閱讀全文」；沒有摘要的新聞才直接開原文
+    linkEl.addEventListener("click", function (ev) {
+      if (!touchTap) return;
+      if (!pop.hidden) { ev.preventDefault(); popShut(); return; }
+      if (popOpen()) { ev.preventDefault(); newsHover = true; tapOpened(linkEl, pop, popShut); }
     });
-    linkEl.addEventListener("mouseleave", popHide);
-    pop.addEventListener("mouseenter", function () { popCancel(); newsHover = true; }); // 滑進卡片繼續閱讀，輪替暫停
-    pop.addEventListener("mouseleave", popHide);
+    function popShut() { popCancel(); pop.hidden = true; newsHover = false; }
     function setOn(on) {
       row.classList.toggle("off", !on);
       btn.classList.toggle("off", !on);
