@@ -924,7 +924,51 @@
     .mc-nav .nd { height: 25px; margin: -6px 0; }
     .news-toggle { padding: 6px 8px; margin: -6px -8px; }
   }
+
+  /* ---- 深淺色 ----
+     一定要宣告 color-scheme：外層頁面（Notion）宣告深色而這裡沒宣告時，瀏覽器會在嵌入框後面墊一塊白底
+     深色時自己鋪上 Notion 深色頁的底色，外層是哪種模式，白字都讀得到 */
+  :root { color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; }
+    html { background: #191919; }
+  }
+  /* 深淺色切換鈕（半圓）：主題色點下方；手機版沒有主題色欄，改放在新聞開關旁 */
+  .mode-btn { flex: none; position: relative; width: 11px; height: 11px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .mode-btn::before { content: ""; position: absolute; inset: 2px; box-sizing: border-box; border: 1.2px solid var(--text2); border-radius: 50%; background: linear-gradient(90deg, var(--text2) 50%, transparent 50%); opacity: 0.55; transition: opacity 0.15s ease, transform 0.25s ease; }
+  .mode-btn:hover::before { opacity: 1; transform: rotate(180deg); }
+  .mode-btn:focus-visible { outline: none; }
+  .mode-btn:focus-visible::before { opacity: 1; box-shadow: 0 0 0 2px var(--dot-ring); }
+  .bar-row .mode-btn { display: none; }
+  @media (max-width: 520px) { .bar-row .mode-btn { display: block; width: 13px; height: 13px; } }
+  @media (pointer: coarse) { .mode-btn::after { content: ""; position: absolute; inset: -8px -5px; } .dots .mode-btn::after { inset: -1px -8px -8px; } }
 </style>
+<script>
+// 深淺色：預設跟著電腦／手機的設定。只切換 Notion 的外觀時，嵌入頁收不到通知，所以另有切換鈕（半圓），選擇會記住；網址也可加 &mode=dark 或 &mode=light 固定
+// 作法：直接改寫樣式表裡「深色」那幾段的條件，放在 head 先執行，避免載入時閃一下白
+var dashMode = (function () {
+  var rules = [], sys = window.matchMedia("(prefers-color-scheme: dark)"), mode = "";
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var rs = document.styleSheets[i].cssRules;
+    for (var j = 0; j < rs.length; j++) if (rs[j].media && /prefers-color-scheme:\s*dark/.test(rs[j].media.mediaText)) rules.push(rs[j]);
+  }
+  function set(m) {
+    mode = m === "dark" || m === "light" ? m : "";
+    rules.forEach(function (x) { x.media.mediaText = mode === "dark" ? "all" : mode === "light" ? "not all" : "(prefers-color-scheme: dark)"; });
+  }
+  var h = /(?:^#|&)mode=(dark|light)\b/.exec(location.hash), saved = "";
+  try { saved = localStorage.getItem("dash-mode") || ""; } catch (e) {}
+  set(saved || (h && h[1]));
+  return {
+    dark: function () { return mode ? mode === "dark" : sys.matches; },
+    toggle: function () { // 切回和系統相同的模式＝恢復自動跟隨（網址有指定 mode 時除外）
+      var want = this.dark() ? "light" : "dark";
+      set(want === (sys.matches ? "dark" : "light") && !h ? "" : want);
+      try { if (mode) localStorage.setItem("dash-mode", mode); else localStorage.removeItem("dash-mode"); } catch (e) {}
+    }
+  };
+})();
+</script>
 </head>
 <body>
   <div class="wrap">
@@ -1139,6 +1183,7 @@
         <span class="doy-chip" id="yearline">—</span>
         <span class="doy-chip" id="lunar" hidden>—</span>
         <button type="button" class="news-toggle" id="newsBtn" aria-label="隱藏新聞">📰</button>
+        <button type="button" class="mode-btn"></button>
       </div>
     </div>
     <div class="news-row" id="newsRow" hidden>
@@ -1190,6 +1235,7 @@
         <button type="button" class="dot dot-sand" data-theme="sand" aria-label="砂岩主題" title="砂岩"></button>
       </div>
       <button type="button" class="nd down dsw" id="themeNext" aria-label="下一組顏色" title="下一組顏色"></button>
+      <button type="button" class="mode-btn"></button>
     </div>
   </div>
 <script>
@@ -1858,13 +1904,20 @@
     });
   }
 
-  if (window.matchMedia) {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
-      styles = getComputedStyle(document.documentElement);
-      buildSegments();
-      tick();
-    });
+  function modeChanged() {
+    styles = getComputedStyle(document.documentElement);
+    buildSegments();
+    tick();
+    modeLabel();
   }
+  var modeBtns = document.querySelectorAll(".mode-btn");
+  function modeLabel() {
+    var t = dashMode.dark() ? "切換成淺色" : "切換成深色";
+    for (var i = 0; i < modeBtns.length; i++) { modeBtns[i].title = t; modeBtns[i].setAttribute("aria-label", t); }
+  }
+  for (var mb = 0; mb < modeBtns.length; mb++) modeBtns[mb].addEventListener("click", function () { dashMode.toggle(); modeChanged(); });
+  modeLabel();
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", modeChanged);
 
   // 初始主題：網址 hash > 上次選擇 > 淡藍
   var initTheme = HASHP.theme;
